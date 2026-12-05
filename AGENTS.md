@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+
+- Keep Vaksudha as a frontend-only single-page experience in the existing TanStack Start homepage, with reusable page sections under `src/components/vaksudha/`, because the brief explicitly excludes dashboards and backend services.
+- Keep visual tokens in `src/styles.css` and implement decorative motion with CSS and reduced-motion fallbacks, because this page does not need an animation-library runtime.
