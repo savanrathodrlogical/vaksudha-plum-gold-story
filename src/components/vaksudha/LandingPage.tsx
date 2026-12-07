@@ -17,12 +17,13 @@ import {
   Star,
   Twitter,
   X,
+  Volume2,
   Youtube,
   Linkedin,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import monkImage from "@/assets/vaksudha-monk.png";
+import monkImage from "@/assets/vaksudha-monk.png.asset.json";
 import { courseLanguages, getAdjacentLanguage, type CourseLanguage } from "./content";
 
 type DialogInfo = { title: string; message: string };
@@ -57,7 +58,7 @@ export function LandingPage() {
       />
 
       <main>
-        <Hero />
+        <Hero onOpenDialog={openDialog} />
         <LanguageSelector activeLanguage={activeLanguage} onSelect={setActiveLanguage} />
         <Benefits />
         <StorySection />
@@ -219,15 +220,17 @@ function Header({ activeLanguage, onLanguageSelect, onOpenDialog }: HeaderProps)
           <a href="#why-vaksudha" onClick={() => setMobileOpen(false)}>
             Why Vaksudha
           </a>
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            className="mobile-nav-action"
             onClick={() => {
               setMobileOpen(false);
               onOpenDialog("For educators", "Educator resources are coming soon.");
             }}
           >
             For educators
-          </button>
+          </Button>
           <Button
             type="button"
             variant="outline"
@@ -256,7 +259,7 @@ function BrandMark() {
   );
 }
 
-function Hero() {
+function Hero({ onOpenDialog }: { onOpenDialog: (title: string, message?: string) => void }) {
   return (
     <section className="hero-section" aria-labelledby="hero-title">
       <div className="hero-inner section-shell">
@@ -284,7 +287,7 @@ function Hero() {
           <span className="hero-sparkle sparkle-two" aria-hidden="true">
             <Star />
           </span>
-          <img className="hero-monk" src={monkImage} alt="The smiling Vaksudha monk welcoming you to learn" />
+          <img className="hero-monk" src={monkImage.url} alt="The smiling Vaksudha monk welcoming you to learn" />
           <div className="hero-artwork-caption">
             <span className="caption-dot" />
             <span>Say hello to a new language</span>
@@ -314,7 +317,7 @@ function Hero() {
               variant="outline"
               size="lg"
               className="hero-secondary-action"
-              onClick={() => window.dispatchEvent(new CustomEvent("vaksudha:login"))}
+              onClick={() => onOpenDialog("Welcome back", previewMessage)}
             >
               I already have an account
             </Button>
@@ -520,7 +523,7 @@ function StorySection() {
             <span className="student-body" />
             <span className="student-pack" />
           </div>
-          <img className="story-monk" src={monkImage} alt="The Vaksudha monk sharing a story with a learner" />
+          <img className="story-monk" src={monkImage.url} alt="The Vaksudha monk sharing a story with a learner" />
           <span className="conversation-bubble">¡Hola!</span>
           <span className="story-ground" aria-hidden="true" />
         </div>
@@ -546,7 +549,7 @@ function SkillsSection() {
             <span />
             <span />
           </div>
-          <img className="skills-monk" src={monkImage} alt="The Vaksudha monk practicing with headphones" />
+          <img className="skills-monk" src={monkImage.url} alt="The Vaksudha monk practicing with headphones" />
           <div className="waveform" aria-hidden="true">
             {[16, 25, 34, 20, 42, 27, 38, 18, 30, 22, 36, 16].map((height, index) => (
               <span key={index} style={{ "--wave-height": `${height}px` } as React.CSSProperties} />
@@ -620,7 +623,7 @@ function JourneySection() {
               </li>
             ))}
           </ol>
-          <img className="journey-monk" src={monkImage} alt="The Vaksudha monk celebrating progress along a learning path" />
+          <img className="journey-monk" src={monkImage.url} alt="The Vaksudha monk celebrating progress along a learning path" />
           <span className="journey-sparkle" aria-hidden="true">
             <Sparkles />
           </span>
@@ -692,7 +695,7 @@ function PhoneProgress() {
             <span><strong>First greetings</strong><small>5 min · Beginner</small></span>
             <ArrowRight aria-hidden="true" />
           </div>
-          <div className="phone-mascot-mini"><img src={monkImage} alt="" /></div>
+          <div className="phone-mascot-mini"><img src={monkImage.url} alt="" /></div>
           <div className="phone-bottom-nav"><span className="is-current" /><span /><span /><span /></div>
         </div>
       </div>
@@ -711,7 +714,7 @@ function PhoneExercise() {
           <div className="exercise-progress"><span /></div>
           <p className="exercise-prompt">Choose the right meaning</p>
           <div className="exercise-word">Guten Morgen</div>
-          <div className="exercise-word-hint"><span>🔊</span> Listen again</div>
+          <div className="exercise-word-hint"><Volume2 aria-hidden="true" /> Listen again</div>
           <div className="exercise-options">
             <span>Good night</span>
             <span className="is-correct"><Check aria-hidden="true" /> Good morning</span>
@@ -741,7 +744,7 @@ function ClosingCallToAction() {
           <div className="closing-art">
             <span className="closing-mountain" aria-hidden="true" />
             <span className="closing-cloud" aria-hidden="true" />
-            <img src={monkImage} alt="The Vaksudha monk cheering you on" />
+            <img src={monkImage.url} alt="The Vaksudha monk cheering you on" />
             <span className="closing-sparkle" aria-hidden="true"><Sparkles /></span>
           </div>
         </Reveal>
@@ -824,7 +827,9 @@ function FooterColumn({ title, links }: { title: string; links: FooterLink[] }) 
             {link.href ? (
               <a href={link.href} onClick={link.onClick}>{link.label}</a>
             ) : (
-              <button type="button" onClick={link.onClick}>{link.label}</button>
+              <Button type="button" variant="ghost" className="footer-link-button" onClick={link.onClick}>
+                {link.label}
+              </Button>
             )}
           </li>
         ))}
